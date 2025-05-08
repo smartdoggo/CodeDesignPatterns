@@ -6,11 +6,13 @@ using System.Threading.Tasks;
 
 namespace SimulavionFinalPatrones.Bridge
 {
-    public class PlaneText : AbstractionReports
+    public class PlaneText : IImplementor
     {
-        public PlaneText(IImplementor implementor) : base(implementor)
+
+        public override void GenerateReport()
         {
+            Console.WriteLine("Generando reporte en texto plano");
         }
-   
+
     }
 }

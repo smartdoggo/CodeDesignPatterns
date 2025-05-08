@@ -6,8 +6,10 @@ using System.Threading.Tasks;
 
 namespace SimulavionFinalPatrones.Bridge
 {
-    public class IImplementor
+    public abstract class IImplementor
     {
+        public abstract void GenerateReport();
+      
 
     }
 }

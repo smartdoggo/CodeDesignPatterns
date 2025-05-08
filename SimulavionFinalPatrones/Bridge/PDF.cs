@@ -8,7 +8,7 @@ namespace SimulavionFinalPatrones.Bridge
 {
     public class PDF : IImplementor
     {
-        public void GenerateReport()
+        public override void GenerateReport()
         {
             Console.WriteLine("Generando reporte en PDF");
         }
