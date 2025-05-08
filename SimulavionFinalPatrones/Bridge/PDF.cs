@@ -1,0 +1,17 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace SimulavionFinalPatrones.Bridge
+{
+    public class PDF : IImplementor
+    {
+        public void GenerateReport()
+        {
+            Console.WriteLine("Generando reporte en PDF");
+        }
+   
+    }
+}
