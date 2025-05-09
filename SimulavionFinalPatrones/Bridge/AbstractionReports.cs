@@ -6,16 +6,14 @@ using System.Threading.Tasks;
 
 namespace SimulavionFinalPatrones.Bridge
 {
-    public class AbstractionReports
+    public abstract class AbstractionReports
     {
         protected IImplementor implementor;
         public AbstractionReports(IImplementor implementor)
         {
             this.implementor = implementor;
         }
-        public void GenerateReport()
-        {
-            implementor.GenerateReport("");
-        }
+        public abstract void GenerateReport();
+       
     }
 }

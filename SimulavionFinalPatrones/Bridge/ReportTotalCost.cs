@@ -12,10 +12,10 @@ namespace SimulavionFinalPatrones.Bridge
         {
         }
 
-        public void GenerateReport()
+        public override void GenerateReport()
         {
             Console.WriteLine("Generando reporte de costo total");
-            implementor.GenerateReport("TotalCost");
+            implementor.GenerateReport("2");
         }
 
     }

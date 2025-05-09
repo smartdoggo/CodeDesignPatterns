@@ -55,14 +55,14 @@ namespace SimulavionFinalPatrones.Proxy
                     if (tipoReporte == "1")
                     {
                         Console.WriteLine("Logica de estadisticas");
-                        Console.WriteLine("Seleccione en que formato desea el reporte");
+                        Console.WriteLine("Seleccione en que formato desea el reporte(1. PDF, 2. Plain Text");
                         string? res = Console.ReadLine();
-                        if (res == "pdf")
+                        if (res == "1")
                         {
                             puente = new ReportTotalCost(new PDF());
                             puente.GenerateReport();
                         }
-                        if (res == "plaintext")
+                        if (res == "2")
                         {
                             puente = new ReportTotalCost(new PlainText());
                             puente.GenerateReport();
@@ -70,14 +70,14 @@ namespace SimulavionFinalPatrones.Proxy
                     }
                     else if (tipoReporte == "2")
                     {
-                        Console.WriteLine("Seleccione en que formato desea el reporte");
+                        Console.WriteLine("Seleccione en que formato desea el reporte(1. PDF, 2. Plain Text");
                         string? res = Console.ReadLine();
-                        if (res == "pdf")
+                        if (res == "1")
                         {
                             puente2 = new ReportNumberOfFlights(new PDF());
                             puente2.GenerateReport();
                         }
-                        if (res == "plaintext")
+                        if (res == "2")
                         {
                             puente2 = new ReportNumberOfFlights(new PlainText());
                             puente2.GenerateReport();
@@ -86,16 +86,16 @@ namespace SimulavionFinalPatrones.Proxy
                     else if (tipoReporte == "3")
                     {
                         Console.WriteLine("Logica de estadisticas");
-                        Console.WriteLine("Seleccione en que formato desea el reporte");
+                        Console.WriteLine("Seleccione en que formato desea el reporte(1. PDF, 2. Plain Text");
                         string? res = Console.ReadLine();
-                        if (res == "pdf")
+                        if (res == "1")
                         {
                             puente = new ReportTotalCost(new PDF());
                             puente.GenerateReport();
                             puente2 = new ReportNumberOfFlights(new PDF());
                             puente2.GenerateReport();
                         }
-                        if (res == "plaintext")
+                        if (res == "2")
                         {
                             puente = new ReportTotalCost(new PlainText());
                             puente.GenerateReport();
