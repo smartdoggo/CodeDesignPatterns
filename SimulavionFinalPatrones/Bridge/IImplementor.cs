@@ -8,7 +8,7 @@ namespace SimulavionFinalPatrones.Bridge
 {
     public abstract class IImplementor
     {
-        public abstract void GenerateReport();
+        public abstract void GenerateReport(string abs);
       
 
     }

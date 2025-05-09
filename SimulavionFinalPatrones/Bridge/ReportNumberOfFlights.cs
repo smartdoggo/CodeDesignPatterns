@@ -16,7 +16,7 @@ namespace SimulavionFinalPatrones.Bridge
         public void GenerateReport()
         {
             Console.WriteLine("Generando reporte de numero de vuelos");
-            implementor.GenerateReport();
+            implementor.GenerateReport("NumberOfFlights");
         }
     }
 }

@@ -15,7 +15,7 @@ namespace SimulavionFinalPatrones.Bridge
         public void GenerateReport()
         {
             Console.WriteLine("Generando reporte de costo total");
-            implementor.GenerateReport();
+            implementor.GenerateReport("TotalCost");
         }
 
     }
