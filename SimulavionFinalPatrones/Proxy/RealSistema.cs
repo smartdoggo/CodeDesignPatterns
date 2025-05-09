@@ -6,11 +6,15 @@ using System.Threading.Tasks;
 using SimulavionFinalPatrones.Abstract_Factory;
 using SimulavionFinalPatrones.Bridge;
 using SimulavionFinalPatrones.Composite;
+using SimulavionFinalPatrones.Observer;
 
 namespace SimulavionFinalPatrones.Proxy
 {
     internal class RealSistema : ISistema
     {
+        private List<Aircraft> aeronavesCreadas = new List<Aircraft>();
+        private TorreControl _torre = new TorreControl(); //creamos la torre de control
+
         private string username;
         private string password;
 
@@ -31,6 +35,8 @@ namespace SimulavionFinalPatrones.Proxy
                 Console.WriteLine("2 - Ver Sistema de Control");
                 Console.WriteLine("3 - Obtener Estadisticas");
                 Console.WriteLine("4 - Administrar Rutas");
+                Console.WriteLine("5 - Emitir alerta");
+                Console.WriteLine("6 - Desuscribir aeronave de la torre");
                 Console.WriteLine("0 - Cerrar sesion");
 
                 Console.Write("Elige una opción: ");
@@ -112,6 +118,38 @@ namespace SimulavionFinalPatrones.Proxy
                 else if (input == "4")
                 {
                     AdministrarRutas();
+                }
+                else if (input == "5") // Manejo de la nueva opción
+                {
+                    Console.Write("Ingrese código de alerta: ");
+                    string codigo = Console.ReadLine();
+                    _torre.NotificarAlerta(codigo);
+
+                }
+                else if (input == "6") // Manejo de la nueva opción
+                {
+                    if (_torre._observadores.Count == 0)
+                    {
+                        Console.WriteLine("No hay aeronaves disponibles para desuscribir.");
+                        continue;
+                    }
+
+                    Console.WriteLine("Aeronaves suscritas actualmente:");
+                    for (int i = 0; i < _torre._observadores.Count; i++)
+                    {
+                        Console.WriteLine($"{i + 1}. {_torre._observadores[i].modelo} - {_torre._observadores[i].placa}");
+                    }
+
+                    Console.Write("Seleccione el número de la aeronave a desuscribir: ");
+                    if (int.TryParse(Console.ReadLine(), out int index) && index >= 1 && index <= _torre._observadores.Count)
+                    {
+                        _torre.Desuscribir(_torre._observadores[index - 1]);
+                        Console.WriteLine("Aeronave desuscrita de la torre de control.");
+                    }
+                    else
+                    {
+                        Console.WriteLine("Selección inválida.");
+                    }
                 }
                 else if (input == "0")
                 {
@@ -293,6 +331,20 @@ namespace SimulavionFinalPatrones.Proxy
                     // Perform actions on the selected aircraft
                     aeronave.Fly();
                     aeronave.requestDetails();
+                    aeronavesCreadas.Add(aeronave); // Guarda la aeronave creada
+
+                    Console.Write("¿Desea suscribir esta aeronave a la torre de control? (s/n): ");
+                    string? respuesta = Console.ReadLine();
+                    if (respuesta?.ToLower() == "s")
+                    {
+                        _torre.Suscribir(aeronave);
+                        Console.WriteLine("Aeronave suscrita a la torre de control.");
+                    }
+                    else
+                    {
+                        Console.WriteLine("Aeronave no suscrita.");
+                    }
+
                 }
                 catch (FormatException)
                 {
