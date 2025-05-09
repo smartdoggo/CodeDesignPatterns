@@ -3,11 +3,12 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using SimulavionFinalPatrones.Bridge;
 using SimulavionFinalPatrones.Composite;
 
 namespace SimulavionFinalPatrones.Proxy
 {
-    internal class RealSistema:ISistema
+    internal class RealSistema : ISistema
     {
         private string username;
         private string password;
@@ -32,7 +33,7 @@ namespace SimulavionFinalPatrones.Proxy
                 Console.WriteLine("0 - Cerrar sesion");
 
                 Console.Write("Elige una opción: ");
-                string input = Console.ReadLine();
+                string? input = Console.ReadLine();
 
                 if (input == "1")
                 {
@@ -44,11 +45,70 @@ namespace SimulavionFinalPatrones.Proxy
                 }
                 else if (input == "3")
                 {
-                    Console.WriteLine("Logica de estadisticas");
+                    string? tipoReporte;
+                    AbstractionReports puente;
+                    AbstractionReports puente2;
+                    Console.WriteLine("¿Qué tipo de reporte deseas obtener? (1 = Costo Total, 2 = Numero de Vuelos, 3 = Ambos): ");
+                    tipoReporte = Console.ReadLine();
+                    if (tipoReporte == "1")
+                    {
+                        Console.WriteLine("Logica de estadisticas");
+                        Console.WriteLine("Seleccione en que formato desea el reporte");
+                        string? res = Console.ReadLine();
+                        if (res == "pdf")
+                        {
+                            puente = new ReportTotalCost(new PDF());
+                            puente.GenerateReport();
+                        }
+                        if (res == "plaintext")
+                        {
+                            puente = new ReportTotalCost(new PlainText());
+                            puente.GenerateReport();
+                        }
+                    }
+                    else if (tipoReporte == "2")
+                    {
+                        Console.WriteLine("Seleccione en que formato desea el reporte");
+                        string? res = Console.ReadLine();
+                        if (res == "pdf")
+                        {
+                            puente2 = new ReportNumberOfFlights(new PDF());
+                            puente2.GenerateReport();
+                        }
+                        if (res == "plaintext")
+                        {
+                            puente2 = new ReportNumberOfFlights(new PlainText());
+                            puente2.GenerateReport();
+                        }
+                    }
+                    else if (tipoReporte == "3")
+                    {
+                        Console.WriteLine("Logica de estadisticas");
+                        Console.WriteLine("Seleccione en que formato desea el reporte");
+                        string? res = Console.ReadLine();
+                        if (res == "pdf")
+                        {
+                            puente = new ReportTotalCost(new PDF());
+                            puente.GenerateReport();
+                            puente2 = new ReportNumberOfFlights(new PDF());
+                            puente2.GenerateReport();
+                        }
+                        if (res == "plaintext")
+                        {
+                            puente = new ReportTotalCost(new PlainText());
+                            puente.GenerateReport();
+                            puente2 = new ReportNumberOfFlights(new PlainText());
+                            puente2.GenerateReport();
+                        }
+                    }
+                    else
+                    {
+                        Console.WriteLine("Opción no válida. Intenta de nuevo.");
+                        continue;
+                    }
                 }
                 else if (input == "4")
                 {
-                    //Logica para crear y administrar Rutas
                     AdministrarRutas();
                 }
                 else if (input == "0")
@@ -66,7 +126,7 @@ namespace SimulavionFinalPatrones.Proxy
         public void AdministrarRutas()
         {
             List<ComponentRuta> rutas = new List<ComponentRuta>();
-            string opcion;
+            string? opcion;
 
             do
             {
@@ -75,9 +135,8 @@ namespace SimulavionFinalPatrones.Proxy
 
                 if (opcion == "1")
                 {
-                    // Crear ruta simple
                     Console.Write("Ingrese el nombre de la ruta simple: ");
-                    string nombre = Console.ReadLine();
+                    string? nombre = Console.ReadLine();
 
                     double precio;
                     while (true)
@@ -87,17 +146,16 @@ namespace SimulavionFinalPatrones.Proxy
                         Console.WriteLine("Precio inválido. Intente nuevamente.");
                     }
 
-                    TramoLeaf tramo = new TramoLeaf(nombre, precio);
+                    TramoLeaf tramo = new TramoLeaf(nombre ?? "Ruta sin nombre", precio);
                     rutas.Add(tramo);
                     Console.WriteLine("Ruta simple agregada con éxito.\n");
                 }
                 else if (opcion == "2")
                 {
-                    // Crear ruta compuesta
                     Console.Write("Ingrese el nombre de la ruta compuesta: ");
-                    string nombre = Console.ReadLine();
+                    string? nombre = Console.ReadLine();
 
-                    CompositeTramos compuesto = new CompositeTramos(nombre);
+                    CompositeTramos compuesto = new CompositeTramos(nombre ?? "Ruta compuesta sin nombre");
 
                     if (rutas.Count == 0)
                     {
@@ -112,7 +170,7 @@ namespace SimulavionFinalPatrones.Proxy
                         }
 
                         Console.WriteLine("Ingrese los números de las rutas a agregar (separados por comas): ");
-                        string[] indices = Console.ReadLine().Split(',');
+                        string[] indices = Console.ReadLine()?.Split(',') ?? Array.Empty<string>();
 
                         foreach (string indexStr in indices)
                         {
@@ -138,7 +196,6 @@ namespace SimulavionFinalPatrones.Proxy
 
             } while (true);
 
-            // Mostrar resumen final
             Console.WriteLine("\nRutas registradas:");
             foreach (var ruta in rutas)
             {
@@ -151,7 +208,6 @@ namespace SimulavionFinalPatrones.Proxy
                     Console.WriteLine($"[Simple] {ruta.nombre} - Precio: {ruta.precio}");
                 }
             }
-
         }
     }
 }
