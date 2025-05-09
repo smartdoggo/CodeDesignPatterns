@@ -32,11 +32,10 @@ namespace SimulavionFinalPatrones.Proxy
             {
                 Console.WriteLine("\n¿Qué deseas hacer?");
                 Console.WriteLine("1 - Crear aeronaves");
-                Console.WriteLine("2 - Ver Sistema de Control");
-                Console.WriteLine("3 - Obtener Estadisticas");
-                Console.WriteLine("4 - Administrar Rutas");
-                Console.WriteLine("5 - Emitir alerta");
-                Console.WriteLine("6 - Desuscribir aeronave de la torre");
+                Console.WriteLine("2 - Obtener Estadisticas");
+                Console.WriteLine("3 - Administrar Rutas");
+                Console.WriteLine("4 - Emitir alerta");
+                Console.WriteLine("5 - Desuscribir aeronave de la torre");
                 Console.WriteLine("0 - Cerrar sesion");
 
                 Console.Write("Elige una opción: ");
@@ -48,10 +47,6 @@ namespace SimulavionFinalPatrones.Proxy
                     creacionNaves(); //función provisional para probar la creación
                 }
                 else if (input == "2")
-                {
-                    Console.WriteLine("Logica del sistema de control");
-                }
-                else if (input == "3")
                 {
                     string? tipoReporte;
                     AbstractionReports puente;
@@ -115,18 +110,18 @@ namespace SimulavionFinalPatrones.Proxy
                         continue;
                     }
                 }
-                else if (input == "4")
+                else if (input == "3")
                 {
                     AdministrarRutas();
                 }
-                else if (input == "5") // Manejo de la nueva opción
+                else if (input == "4") // Manejo de la nueva opción
                 {
                     Console.Write("Ingrese código de alerta: ");
                     string codigo = Console.ReadLine();
                     _torre.NotificarAlerta(codigo);
 
                 }
-                else if (input == "6") // Manejo de la nueva opción
+                else if (input == "5") // Manejo de la nueva opción
                 {
                     if (_torre._observadores.Count == 0)
                     {
