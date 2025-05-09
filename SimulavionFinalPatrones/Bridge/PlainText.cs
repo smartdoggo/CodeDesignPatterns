@@ -1,4 +1,5 @@
-﻿using SimulavionFinalPatrones.Visitor;
+﻿using SimulavionFinalPatrones.Abstract_Factory;
+using SimulavionFinalPatrones.Visitor;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -10,6 +11,7 @@ namespace SimulavionFinalPatrones.Bridge
     public class PlainText : IImplementor
     {
 
+        
         public override void GenerateReport(string abs)
         {
             Console.WriteLine("Generando reporte en texto plano");
@@ -17,6 +19,7 @@ namespace SimulavionFinalPatrones.Bridge
             {
                 Console.WriteLine("Reporte de costo total en texto plano");
                 IVisitor visitor = new VisitorCostoTotal();
+                
 
 
             }
@@ -24,6 +27,7 @@ namespace SimulavionFinalPatrones.Bridge
             {
                 Console.WriteLine("Reporte de numero de vuelos en texto plano");
                 IVisitor visitor = new VisitorNumberOfFlights();
+               
 
             }
             else

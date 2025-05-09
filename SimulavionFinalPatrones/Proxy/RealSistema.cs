@@ -161,6 +161,10 @@ namespace SimulavionFinalPatrones.Proxy
         public void AdministrarRutas()
         {
             List<ComponentRuta> rutas = new List<ComponentRuta>();
+            TramoLeaf tramodefault = new TramoLeaf("SantaCruz", 20);
+            TramoLeaf tramodefault2 = new TramoLeaf("Oruro", 30);
+            rutas.Add(tramodefault);
+            rutas.Add(tramodefault2);
             string? opcion;
 
             do

@@ -10,6 +10,7 @@ namespace SimulavionFinalPatrones.Bridge
 {
     public class PDF : IImplementor
     {
+        
         public override void GenerateReport(string abs)
         {
             Console.WriteLine("Generando reporte en PDF");
@@ -19,11 +20,14 @@ namespace SimulavionFinalPatrones.Bridge
                 IVisitor visitor = new VisitorCostoTotal();
                 
 
+
+
             }
             else if (abs == "1")
             {
                 Console.WriteLine("Reporte de numero de vuelos en PDF");
                 IVisitor visitor = new VisitorNumberOfFlights();
+                
 
             }
             else
