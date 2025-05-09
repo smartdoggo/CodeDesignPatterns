@@ -10,11 +10,15 @@ namespace SimulavionFinalPatrones.Bridge
 {
     public class PDF : IImplementor
     {
+<<<<<<< HEAD
         private List<Aircraft> aeronavesCreadas = new List<Aircraft>();
         public PDF(List<Aircraft> aeronavesCreadas) 
         { 
             this.aeronavesCreadas=aeronavesCreadas;
         }    
+=======
+        
+>>>>>>> 83dc63717f6293f92b23f17829092f74d83d895c
         public override void GenerateReport(string abs)
         {
             Console.WriteLine("Generando reporte en PDF");
@@ -22,6 +26,7 @@ namespace SimulavionFinalPatrones.Bridge
             {
                 Console.WriteLine("Reporte de costo total en PDF");
                 IVisitor visitor = new VisitorCostoTotal();
+<<<<<<< HEAD
                 foreach (Aircraft element in aeronavesCreadas)
                 {
                     if (element.GetType().Name == "CommercialPlaneCivil" || element.GetType().Name == "CommercialPlaneMilitar")
@@ -50,11 +55,18 @@ namespace SimulavionFinalPatrones.Bridge
                         Console.WriteLine("No visitable");
                     }
                 }
+=======
+                
+
+
+
+>>>>>>> 83dc63717f6293f92b23f17829092f74d83d895c
             }
             else if (abs == "1")
             {
                 Console.WriteLine("Reporte de numero de vuelos en PDF");
                 IVisitor visitor = new VisitorNumberOfFlights();
+<<<<<<< HEAD
                 foreach (Aircraft element in aeronavesCreadas)
                 {
                     if (element.GetType().Name == "CommercialPlaneCivil" || element.GetType().Name == "CommercialPlaneMilitar")
@@ -84,6 +96,10 @@ namespace SimulavionFinalPatrones.Bridge
                     }
                 }
             
+=======
+                
+
+>>>>>>> 83dc63717f6293f92b23f17829092f74d83d895c
             }
             else
             {
