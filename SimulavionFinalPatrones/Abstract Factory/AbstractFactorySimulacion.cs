@@ -9,11 +9,11 @@ namespace SimulavionFinalPatrones.Abstract_Factory
     public interface AbstractFactorySimulacion
     {
         void crearSimulacion();
-
         void requestDetails();
-        CommercialPlane getCommercialPlane();
-        PrivatePlane getPrivatePlane();
-        Helicopter getHelicopter();
-        SurveillanceDrone getSurveillanceDrone();
+
+        ICommercialPlane getCommercialPlane();
+        IPrivatePlane getPrivatePlane();
+        IHelicopter getHelicopter();
+        ISurveillanceDrone getSurveillanceDrone();
     }
 }

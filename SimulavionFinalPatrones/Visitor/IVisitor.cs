@@ -10,11 +10,11 @@ namespace SimulavionFinalPatrones.Visitor
     public interface IVisitor
     {
         
-        void visit(CommercialPlane a);
-        void visit(PrivatePlane b);
+        void visit(ICommercialPlane a);
+        void visit(IPrivatePlane b);
 
-        void visit(Helicopter c);
+        void visit(IHelicopter c);
 
-        void visit(SurveillanceDrone d);
+        void visit(ISurveillanceDrone d);
     }
 }

@@ -214,14 +214,14 @@ namespace SimulavionFinalPatrones.Proxy
 
         public void creacionNaves()
         {
-
             // Initialize factory to avoid CS0165 error
             AbstractFactorySimulacion factory = null;
 
             Console.WriteLine("Elige la simulacion que desees crear:");
             Console.WriteLine("1. Militar");
             Console.WriteLine("2. Civil");
-            //pedir input de 1 o 2 para crear una simulacionMilitar o Civil
+
+            // Ask for input to create a Military or Civil simulation
             int opcion = 0;
             while (opcion != 1 && opcion != 2)
             {
@@ -252,13 +252,13 @@ namespace SimulavionFinalPatrones.Proxy
                 }
             }
 
-            //dar opcion de crear aviones
+            // Ask for the type of aircraft to create
             Console.WriteLine("Elige el tipo de aeronave que deseas crear:");
             Console.WriteLine("1. Avion comercial");
             Console.WriteLine("2. Avion privado");
             Console.WriteLine("3. Dron de vigilancia");
             Console.WriteLine("4. Helicoptero");
-            //pedir input de 1 a 4 para crear un avion comercial, privado, dron o helicoptero
+
             int opcion2 = 0;
             while (opcion2 != 1 && opcion2 != 2 && opcion2 != 3 && opcion2 != 4)
             {
@@ -266,34 +266,33 @@ namespace SimulavionFinalPatrones.Proxy
                 try
                 {
                     opcion2 = int.Parse(Console.ReadLine());
+                    Aircraft aeronave = null;
+
                     if (opcion2 == 1)
                     {
-                        Aircraft avion = factory.getCommercialPlane();
-                        avion.Fly();
-                        avion.requestDetails();
+                        aeronave = factory.getCommercialPlane();
                     }
                     else if (opcion2 == 2)
                     {
-                        Aircraft avion = factory.getPrivatePlane();
-                        avion.Fly();
-                        avion.requestDetails();
+                        aeronave = factory.getPrivatePlane();
                     }
                     else if (opcion2 == 3)
                     {
-                        Aircraft avion = factory.getSurveillanceDrone();
-                        avion.Fly();
-                        avion.requestDetails();
+                        aeronave = factory.getSurveillanceDrone();
                     }
                     else if (opcion2 == 4)
                     {
-                        Aircraft avion = factory.getHelicopter();
-                        avion.Fly();
-                        avion.requestDetails();
+                        aeronave = factory.getHelicopter();
                     }
                     else
                     {
                         Console.WriteLine("Opcion no valida");
+                        continue;
                     }
+
+                    // Perform actions on the selected aircraft
+                    aeronave.Fly();
+                    aeronave.requestDetails();
                 }
                 catch (FormatException)
                 {

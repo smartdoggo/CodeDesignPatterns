@@ -9,19 +9,19 @@ namespace SimulavionFinalPatrones.Visitor
 {
     public class VisitorEstadisticas : IVisitor
     {
-        public void visit(CommercialPlane a)
+        public void visit(ICommercialPlane a)
         {
             Console.WriteLine("Visitando avion comercial");
         }
-        public void visit(PrivatePlane b)
+        public void visit(IPrivatePlane b)
         {
             Console.WriteLine("Visitando avion privado");
         }
-        public void visit(Helicopter c)
+        public void visit(IHelicopter c)
         {
             Console.WriteLine("Visitando helicoptero");
         }
-        public void visit(SurveillanceDrone d)
+        public void visit(ISurveillanceDrone d)
         {
             Console.WriteLine("Visitando drone de vigilancia");
         }

@@ -8,43 +8,46 @@ namespace SimulavionFinalPatrones.Abstract_Factory
 {
     public class SimulacionMilitar : AbstractFactorySimulacion
     {
-        public CommercialPlane fighterJet { get; set; }
-        public PrivatePlane bomber { get; set; }
-        public Helicopter helicopter { get; set; }
-        public SurveillanceDrone surveillanceDrone { get; set; }
+        public ICommercialPlane fighterJet { get; set; }
+        public IPrivatePlane bomber { get; set; }
+        public IHelicopter helicopter { get; set; }
+        public ISurveillanceDrone surveillanceDrone { get; set; }
+
         public void crearSimulacion()
         {
-            fighterJet = new CommercialPlane("Lockheed Martin", "F-22 Raptor");
-            bomber = new PrivatePlane("Northrop Grumman", "B-2 Spirit");
-            helicopter = new Helicopter("Boeing", "AH-64 Apache");
-            surveillanceDrone = new SurveillanceDrone("General Atomics", "MQ-9 Reaper");
+            fighterJet = new CommercialPlaneMilitar();
+            bomber = new PrivatePlaneMilitar();
+            helicopter = new HelicopterMilitar();
+            surveillanceDrone = new SurveillanceDroneMilitar();
         }
 
         public void requestDetails()
         {
-            Console.WriteLine("Detalles de la simulacion militar:");
+            Console.WriteLine("Detalles de la simulación militar:");
             fighterJet.requestDetails();
             bomber.requestDetails();
             helicopter.requestDetails();
             surveillanceDrone.requestDetails();
         }
 
-        public CommercialPlane getCommercialPlane()
+        public ICommercialPlane getCommercialPlane()
         {
             return fighterJet;
         }
-        public PrivatePlane getPrivatePlane()
+
+        public IPrivatePlane getPrivatePlane()
         {
             return bomber;
         }
-        public Helicopter getHelicopter()
+
+        public IHelicopter getHelicopter()
         {
             return helicopter;
         }
-        public SurveillanceDrone getSurveillanceDrone()
+
+        public ISurveillanceDrone getSurveillanceDrone()
         {
             return surveillanceDrone;
         }
-
     }
 }
