@@ -52,67 +52,7 @@ namespace SimulavionFinalPatrones.Proxy
                 }
                 else if (input == "2")
                 {
-                    string? tipoReporte;
-                    AbstractionReports puente;
-                    AbstractionReports puente2;
-                    Console.WriteLine("¿Qué tipo de reporte deseas obtener? (1 = Costo Total, 2 = Numero de Vuelos, 3 = Ambos): ");
-                    tipoReporte = Console.ReadLine();
-                    if (tipoReporte == "1")
-                    {
-                        Console.WriteLine("Logica de estadisticas");
-                        Console.WriteLine("Seleccione en que formato desea el reporte(1. PDF, 2. Plain Text");
-                        string? res = Console.ReadLine();
-                        if (res == "1")
-                        {
-                            puente = new ReportTotalCost(new PDF(aeronavesCreadas));
-                            puente.GenerateReport();
-                        }
-                        if (res == "2")
-                        {
-                            puente = new ReportTotalCost(new PlainText(aeronavesCreadas));
-                            puente.GenerateReport();
-                        }
-                    }
-                    else if (tipoReporte == "2")
-                    {
-                        Console.WriteLine("Seleccione en que formato desea el reporte(1. PDF, 2. Plain Text");
-                        string? res = Console.ReadLine();
-                        if (res == "1")
-                        {
-                            puente2 = new ReportNumberOfFlights(new PDF(aeronavesCreadas));
-                            puente2.GenerateReport();
-                        }
-                        if (res == "2")
-                        {
-                            puente2 = new ReportNumberOfFlights(new PlainText(aeronavesCreadas));
-                            puente2.GenerateReport();
-                        }
-                    }
-                    else if (tipoReporte == "3")
-                    {
-                        Console.WriteLine("Logica de estadisticas");
-                        Console.WriteLine("Seleccione en que formato desea el reporte(1. PDF, 2. Plain Text");
-                        string? res = Console.ReadLine();
-                        if (res == "1")
-                        {
-                            puente = new ReportTotalCost(new PDF(aeronavesCreadas));
-                            puente.GenerateReport();
-                            puente2 = new ReportNumberOfFlights(new PDF(aeronavesCreadas));
-                            puente2.GenerateReport();
-                        }
-                        if (res == "2")
-                        {
-                            puente = new ReportTotalCost(new PlainText(aeronavesCreadas));
-                            puente.GenerateReport();
-                            puente2 = new ReportNumberOfFlights(new PlainText(aeronavesCreadas));
-                            puente2.GenerateReport();
-                        }
-                    }
-                    else
-                    {
-                        Console.WriteLine("Opción no válida. Intenta de nuevo.");
-                        continue;
-                    }
+                    genReport();
                 }
                 else if (input == "3")
                 {
@@ -356,6 +296,71 @@ namespace SimulavionFinalPatrones.Proxy
                 {
                     Console.WriteLine("Opcion no valida");
                 }
+            }
+        }
+
+        public void genReport()
+        {
+            string? tipoReporte;
+            AbstractionReports puente;
+            AbstractionReports puente2;
+            Console.WriteLine("¿Qué tipo de reporte deseas obtener? (1 = Costo Total, 2 = Numero de Vuelos, 3 = Ambos): ");
+            tipoReporte = Console.ReadLine();
+            if (tipoReporte == "1")
+            {
+                Console.WriteLine("Logica de estadisticas");
+                Console.WriteLine("Seleccione en que formato desea el reporte(1. PDF, 2. Plain Text)");
+                string? res = Console.ReadLine();
+                if (res == "1")
+                {
+                    puente = new ReportTotalCost(new PDF(aeronavesCreadas));
+                    puente.GenerateReport();
+                }
+                if (res == "2")
+                {
+                    puente = new ReportTotalCost(new PlainText(aeronavesCreadas));
+                    puente.GenerateReport();
+                }
+            }
+            else if (tipoReporte == "2")
+            {
+                Console.WriteLine("Seleccione en que formato desea el reporte(1. PDF, 2. Plain Text)");
+                string? res = Console.ReadLine();
+                if (res == "1")
+                {
+                    puente2 = new ReportNumberOfFlights(new PDF(aeronavesCreadas));
+                    puente2.GenerateReport();
+                }
+                if (res == "2")
+                {
+                    puente2 = new ReportNumberOfFlights(new PlainText(aeronavesCreadas));
+                    puente2.GenerateReport();
+                }
+            }
+            else if (tipoReporte == "3")
+            {
+                Console.WriteLine("Logica de estadisticas");
+                Console.WriteLine("Seleccione en que formato desea el reporte(1. PDF, 2. Plain Text)");
+                string? res = Console.ReadLine();
+                if (res == "1")
+                {
+                    puente = new ReportTotalCost(new PDF(aeronavesCreadas));
+                    puente.GenerateReport();
+                    puente2 = new ReportNumberOfFlights(new PDF(aeronavesCreadas));
+                    puente2.GenerateReport();
+                }
+                if (res == "2")
+                {
+                    puente = new ReportTotalCost(new PlainText(aeronavesCreadas));
+                    puente.GenerateReport();
+                    puente2 = new ReportNumberOfFlights(new PlainText(aeronavesCreadas));
+                    puente2.GenerateReport();
+                }
+            }
+            else
+            {
+                Console.WriteLine("Opción no válida. Intenta de nuevo.");
+                return;
             }
         }
     }

@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace SimulavionFinalPatrones.Visitor
 {
-    internal interface IElement
+    public interface IElement
     {
         void Accept(IVisitor visitor);
     }

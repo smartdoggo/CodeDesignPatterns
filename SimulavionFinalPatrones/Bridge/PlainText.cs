@@ -30,39 +30,36 @@ namespace SimulavionFinalPatrones.Bridge
 
                 foreach (Aircraft element in aeronavesCreadas)
                 {
+                    Console.WriteLine($"Visitando: {element.GetType().Name}");
                     if (element.GetType().Name == "CommercialPlaneCivil" || element.GetType().Name == "CommercialPlaneMilitar")
                     {
-                        Console.WriteLine("Visitandoavion comercial");
-                        visitor.visit((ICommercialPlane)element);
+                        ((ICommercialPlane)element).Accept(visitor);
+                       
                     }
                     else if (element.GetType().Name == "HelicopterCivil" || element.GetType().Name == "HelicopterMilitar")
                     {
-                        Console.WriteLine("Visitando helicoptero");
-                        visitor.visit((IHelicopter)element);
+                        ((IHelicopter)element).Accept(visitor);
+                       
                     }
                     else if (element.GetType().Name == "PrivatePlaneMCivil" || element.GetType().Name == "PrivatePlaneMilitar")
                     {
-                        Console.WriteLine("Visitandoavioneta privada");
-                        visitor.visit((IPrivatePlane)element);
+                        ((IPrivatePlane)element).Accept(visitor);
+                       
                     }
                     else if (element.GetType().Name == "SurveillanceDroneCivil" || element.GetType().Name == "SurveillanceDroneMilitar")
                     {
-                        Console.WriteLine("Visitandodron");
-                        visitor.visit((ISurveillanceDrone)element);
+                        ((ISurveillanceDrone)element).Accept(visitor);
+                        
                     }
                     else
                     {
-                        Console.WriteLine(element.GetType().Name);
+
                         Console.WriteLine("No visitable");
                     }
                 }
 
-                
-
-
-
             }
-        
+
             else if (abs == "1")
             {
                 Console.WriteLine("Reporte de numero de vuelos en texto plano");
@@ -70,29 +67,30 @@ namespace SimulavionFinalPatrones.Bridge
 
                 foreach (Aircraft element in aeronavesCreadas)
                 {
+                    Console.WriteLine($"Visitando: {element.GetType().Name}");
                     if (element.GetType().Name == "CommercialPlaneCivil" || element.GetType().Name == "CommercialPlaneMilitar")
                     {
-                        Console.WriteLine("Visitandoavion comercial");
-                        visitor.visit((ICommercialPlane)element);
+                        ((ICommercialPlane)element).Accept(visitor);
+
                     }
                     else if (element.GetType().Name == "HelicopterCivil" || element.GetType().Name == "HelicopterMilitar")
                     {
-                        Console.WriteLine("Visitando helicoptero");
-                        visitor.visit((IHelicopter)element);
+                        ((IHelicopter)element).Accept(visitor);
+
                     }
                     else if (element.GetType().Name == "PrivatePlaneMCivil" || element.GetType().Name == "PrivatePlaneMilitar")
                     {
-                        Console.WriteLine("Visitandoavioneta privada");
-                        visitor.visit((IPrivatePlane)element);
+                        ((IPrivatePlane)element).Accept(visitor);
+
                     }
                     else if (element.GetType().Name == "SurveillanceDroneCivil" || element.GetType().Name == "SurveillanceDroneMilitar")
                     {
-                        Console.WriteLine("Visitandodron");
-                        visitor.visit((ISurveillanceDrone)element);
+                        ((ISurveillanceDrone)element).Accept(visitor);
+
                     }
                     else
                     {
-                        Console.WriteLine(element.GetType().Name);
+
                         Console.WriteLine("No visitable");
                     }
                 }

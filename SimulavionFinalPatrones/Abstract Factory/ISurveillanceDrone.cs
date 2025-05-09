@@ -1,4 +1,5 @@
-﻿using System;
+﻿using SimulavionFinalPatrones.Visitor;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -6,9 +7,13 @@ using System.Threading.Tasks;
 
 namespace SimulavionFinalPatrones.Abstract_Factory
 {
-    public interface ISurveillanceDrone : Aircraft
+    public interface ISurveillanceDrone : Aircraft, IElement
     {
-
+        void IElement.Accept(IVisitor visitor)
+        {
+            visitor.visit(this);
+        }
+    
     }
 
     public class SurveillanceDroneMilitar : ISurveillanceDrone
