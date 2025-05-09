@@ -1,4 +1,5 @@
-﻿using SimulavionFinalPatrones.Visitor;
+﻿using SimulavionFinalPatrones.Observer;
+using SimulavionFinalPatrones.Visitor;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -33,8 +34,19 @@ namespace SimulavionFinalPatrones.Abstract_Factory
 
         public void Update(string codigo)
         {
-            Console.WriteLine($"[ALERTA] El avión {modelo} ({placa}) ha recibido el código de alerta: {codigo}");
+            Console.WriteLine($"[DRONE {placa}] Recibida alerta: {codigo}");
+
+            switch (codigo)
+            {
+                case "M5":
+                    Console.WriteLine("Cruce no autorizado detectado: Activando protocolo de observación.");
+                    break;
+                default:
+                    Console.WriteLine("Código no relevante para drones.");
+                    break;
+            }
         }
+
 
         public void Fly()
         {
@@ -75,8 +87,19 @@ namespace SimulavionFinalPatrones.Abstract_Factory
 
         public void Update(string codigo)
         {
-            Console.WriteLine($"[ALERTA] El avión {modelo} ({placa}) ha recibido el código de alerta: {codigo}");
+            Console.WriteLine($"[DRONE {placa}] Recibida alerta: {codigo}");
+
+            switch (codigo)
+            {
+                case "M5":
+                    Console.WriteLine("Cruce no autorizado detectado: Activando protocolo de observación.");
+                    break;
+                default:
+                    Console.WriteLine("Código no relevante para drones.");
+                    break;
+            }
         }
+
 
         public void Fly()
         {

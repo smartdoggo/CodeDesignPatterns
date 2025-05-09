@@ -58,14 +58,18 @@ namespace SimulavionFinalPatrones.Proxy
                 {
                     AdministrarRutas();
                 }
-                else if (input == "4") // Manejo de la nueva opción
+                else if (input == "4") 
                 {
+                    Console.WriteLine("Seleccione el tipo de alerta a emitir:");
+                    Console.WriteLine("A1 - Emergencia médica");
+                    Console.WriteLine("B3 - Cierre temporal de pista");
+                    Console.WriteLine("M5 - Condiciones meteorológicas adversas");
                     Console.Write("Ingrese código de alerta: ");
                     string codigo = Console.ReadLine();
                     _torre.NotificarAlerta(codigo);
 
                 }
-                else if (input == "5") // Manejo de la nueva opción
+                else if (input == "5") 
                 {
                     if (_torre._observadores.Count == 0)
                     {
@@ -255,18 +259,22 @@ namespace SimulavionFinalPatrones.Proxy
                     if (opcion2 == 1)
                     {
                         aeronave = factory.getCommercialPlane();
+                        Subscribir(aeronave);
                     }
                     else if (opcion2 == 2)
                     {
                         aeronave = factory.getPrivatePlane();
+                        Subscribir(aeronave);
                     }
                     else if (opcion2 == 3)
                     {
                         aeronave = factory.getSurveillanceDrone();
+                        Subscribir(aeronave);
                     }
                     else if (opcion2 == 4)
                     {
                         aeronave = factory.getHelicopter();
+                        Subscribir(aeronave);
                     }
                     else
                     {
@@ -277,19 +285,6 @@ namespace SimulavionFinalPatrones.Proxy
                     // Perform actions on the selected aircraft
                     aeronave.Fly();
                     aeronave.requestDetails();
-                    aeronavesCreadas.Add(aeronave); // Guarda la aeronave creada
-
-                    Console.Write("¿Desea suscribir esta aeronave a la torre de control? (s/n): ");
-                    string? respuesta = Console.ReadLine();
-                    if (respuesta?.ToLower() == "s")
-                    {
-                        _torre.Suscribir(aeronave);
-                        Console.WriteLine("Aeronave suscrita a la torre de control.");
-                    }
-                    else
-                    {
-                        Console.WriteLine("Aeronave no suscrita.");
-                    }
 
                 }
                 catch (FormatException)
@@ -361,6 +356,24 @@ namespace SimulavionFinalPatrones.Proxy
             {
                 Console.WriteLine("Opción no válida. Intenta de nuevo.");
                 return;
+            }
+        }
+
+
+        public void Subscribir(Aircraft aeronave)
+        {
+            aeronavesCreadas.Add(aeronave);
+
+            Console.Write("¿Desea suscribir esta aeronave a la torre de control? (s/n): ");
+            string? respuesta = Console.ReadLine();
+            if (respuesta?.ToLower() == "s")
+            {
+                _torre.Suscribir(aeronave);
+                Console.WriteLine("Aeronave suscrita a la torre de control.");
+            }
+            else
+            {
+                Console.WriteLine("Aeronave no suscrita.");
             }
         }
     }
