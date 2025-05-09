@@ -1,4 +1,5 @@
-﻿using System;
+﻿using SimulavionFinalPatrones.Abstract_Factory;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -6,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace SimulavionFinalPatrones.Visitor
 {
-    internal interface IVisitor
+    public interface IVisitor
     {
         
         void visit(CommercialPlane a);

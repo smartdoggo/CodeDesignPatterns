@@ -15,7 +15,7 @@ namespace SimulavionFinalPatrones.Bridge
         }
         public void GenerateReport()
         {
-            implementor.GenerateReport();
+            implementor.GenerateReport("");
         }
     }
 }
