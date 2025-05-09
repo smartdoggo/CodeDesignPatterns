@@ -7,6 +7,7 @@ using SimulavionFinalPatrones.Abstract_Factory;
 using SimulavionFinalPatrones.Bridge;
 using SimulavionFinalPatrones.Composite;
 using SimulavionFinalPatrones.Observer;
+using static System.Runtime.InteropServices.JavaScript.JSType;
 
 namespace SimulavionFinalPatrones.Proxy
 {
@@ -27,6 +28,9 @@ namespace SimulavionFinalPatrones.Proxy
         {
             Console.WriteLine($"Bienvenido {username} (su contrasena es {password})");
             bool continuar = true;
+            aeronavesCreadas.Add(new SurveillanceDroneCivil());
+            aeronavesCreadas.Add(new SurveillanceDroneCivil());
+            aeronavesCreadas.Add(new SurveillanceDroneMilitar());
 
             while (continuar)
             {
@@ -60,12 +64,12 @@ namespace SimulavionFinalPatrones.Proxy
                         string? res = Console.ReadLine();
                         if (res == "1")
                         {
-                            puente = new ReportTotalCost(new PDF());
+                            puente = new ReportTotalCost(new PDF(aeronavesCreadas));
                             puente.GenerateReport();
                         }
                         if (res == "2")
                         {
-                            puente = new ReportTotalCost(new PlainText());
+                            puente = new ReportTotalCost(new PlainText(aeronavesCreadas));
                             puente.GenerateReport();
                         }
                     }
@@ -75,12 +79,12 @@ namespace SimulavionFinalPatrones.Proxy
                         string? res = Console.ReadLine();
                         if (res == "1")
                         {
-                            puente2 = new ReportNumberOfFlights(new PDF());
+                            puente2 = new ReportNumberOfFlights(new PDF(aeronavesCreadas));
                             puente2.GenerateReport();
                         }
                         if (res == "2")
                         {
-                            puente2 = new ReportNumberOfFlights(new PlainText());
+                            puente2 = new ReportNumberOfFlights(new PlainText(aeronavesCreadas));
                             puente2.GenerateReport();
                         }
                     }
@@ -91,16 +95,16 @@ namespace SimulavionFinalPatrones.Proxy
                         string? res = Console.ReadLine();
                         if (res == "1")
                         {
-                            puente = new ReportTotalCost(new PDF());
+                            puente = new ReportTotalCost(new PDF(aeronavesCreadas));
                             puente.GenerateReport();
-                            puente2 = new ReportNumberOfFlights(new PDF());
+                            puente2 = new ReportNumberOfFlights(new PDF(aeronavesCreadas));
                             puente2.GenerateReport();
                         }
                         if (res == "2")
                         {
-                            puente = new ReportTotalCost(new PlainText());
+                            puente = new ReportTotalCost(new PlainText(aeronavesCreadas));
                             puente.GenerateReport();
-                            puente2 = new ReportNumberOfFlights(new PlainText());
+                            puente2 = new ReportNumberOfFlights(new PlainText(aeronavesCreadas));
                             puente2.GenerateReport();
                         }
                     }
@@ -148,6 +152,9 @@ namespace SimulavionFinalPatrones.Proxy
                 }
                 else if (input == "0")
                 {
+                    // Clear the list of created aircraft
+                    Console.WriteLine("Limpiando lista de aeronaves creadas...");
+                    aeronavesCreadas.Clear();
                     Console.WriteLine("Cerrando Sesion...");
                     continuar = false;
                 }
@@ -161,6 +168,10 @@ namespace SimulavionFinalPatrones.Proxy
         public void AdministrarRutas()
         {
             List<ComponentRuta> rutas = new List<ComponentRuta>();
+            TramoLeaf tramodefault = new TramoLeaf("SantaCruz", 20);
+            TramoLeaf tramodefault2 = new TramoLeaf("Oruro", 30);
+            rutas.Add(tramodefault);
+            rutas.Add(tramodefault2);
             string? opcion;
 
             do
