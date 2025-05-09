@@ -25,9 +25,9 @@ namespace SimulavionFinalPatrones.Abstract_Factory
             this.cantidadVuelos = 0;
         }
 
-        public void Update()
+        public void Update(string codigo)
         {
-            throw new NotImplementedException();
+            Console.WriteLine($"[ALERTA] El avión {modelo} ({placa}) ha recibido el código de alerta: {codigo}");
         }
 
         public void Fly()
@@ -67,9 +67,9 @@ namespace SimulavionFinalPatrones.Abstract_Factory
             this.cantidadVuelos = 0;
         }
 
-        public void Update()
+        public void Update(string codigo)
         {
-            throw new NotImplementedException();
+            Console.WriteLine($"[ALERTA] El avión {modelo} ({placa}) ha recibido el código de alerta: {codigo}");
         }
 
         public void Fly()

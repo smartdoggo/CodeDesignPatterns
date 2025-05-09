@@ -12,7 +12,7 @@ namespace SimulavionFinalPatrones.Abstract_Factory
         public string modelo { get; set; }
         public string placa { get; set; }
         public int cantidadVuelos { get; set; }
-        public void Update();
+        public void Update(string codigo);
         public void Fly();
         public void requestDetails();
     }
